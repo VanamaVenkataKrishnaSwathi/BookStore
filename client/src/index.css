@@ -1,0 +1,646 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FAF7F2;
+  --color-cream-dark: #F0EBE3;
+  --color-brown: #8B4513;
+  --color-brown-dark: #6B3410;
+  --color-brown-light: #A0522D;
+  --color-amber: #D4742A;
+  --color-amber-light: #E8923D;
+  --color-text: #1A1A1A;
+  --color-text-muted: #6B7280;
+  --color-border: #E5E0D8;
+  --color-card: #FFFFFF;
+  --font-sans: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+}
+
+@keyframes notificationSlideIn {
+  from { opacity: 0; transform: translateX(-18px) translateY(8px); }
+  to { opacity: 1; transform: translateX(0) translateY(0); }
+}
+
+@keyframes notificationSlideOut {
+  from { opacity: 1; transform: translateX(0) translateY(0); }
+  to { opacity: 0; transform: translateX(-14px) translateY(6px); }
+}
+
+@keyframes notificationSpin {
+  to { transform: rotate(360deg); }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-text);
+  margin: 0;
+  padding: 0;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #c8a98a;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B4513;
+}
+
+/* Line clamp utilities */
+.line-clamp-1 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+.line-clamp-2 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.line-clamp-3 {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Card hover effects */
+.book-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.book-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(139, 69, 19, 0.15);
+}
+
+/* Button pulse on hover */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+}
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,0.1);
+  transform: translateX(-100%);
+  transition: transform 0.3s;
+}
+.btn-primary:hover::after {
+  transform: translateX(0);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #8B4513, #D4742A);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass effect */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Skeleton loader */
+.skeleton {
+  background: linear-gradient(90deg, #f0ece4 25%, #e5e0d8 50%, #f0ece4 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+}
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Hero gradient */
+.hero-gradient {
+  background: linear-gradient(135deg, #FAF7F2 0%, #F0EBE3 40%, #E8D5C4 100%);
+}
+
+/* Category card hover */
+.category-card {
+  transition: all 0.3s ease;
+}
+.category-card:hover {
+  transform: scale(1.03);
+}
+
+/* Star rating */
+.star-filled {
+  color: #F59E0B;
+  fill: #F59E0B;
+}
+.star-empty {
+  color: #D1D5DB;
+  fill: #D1D5DB;
+}
+
+.app-toast {
+  display: block;
+}
+
+.notification-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: min(390px, calc(100vw - 32px));
+  padding: 15px 14px;
+  border: 1px solid #e7e5e4;
+  border-left: 4px solid #78716c;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 45px rgba(41, 33, 27, 0.18);
+  color: #29211b;
+  font-family: var(--font-sans);
+  animation: notificationSlideIn 240ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.notification-toast.is-leaving {
+  animation: notificationSlideOut 180ms ease-in both;
+}
+
+.notification-toast-icon {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  place-items: center;
+  border-radius: 12px;
+  background: #f5f5f4;
+  color: #57534e;
+}
+
+.notification-toast-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.notification-toast-copy {
+  display: grid;
+  flex: 1;
+  gap: 3px;
+  min-width: 0;
+  padding-top: 1px;
+}
+
+.notification-toast-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.notification-toast-copy > span {
+  color: #57534e;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.notification-toast-close {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #a8a29e;
+  cursor: pointer;
+}
+
+.notification-toast-close:hover {
+  background: #f5f5f4;
+  color: #44403c;
+}
+
+.notification-toast-close svg {
+  width: 16px;
+  height: 16px;
+}
+
+.notification-toast-success {
+  border-left-color: #16a34a;
+}
+
+.notification-toast-success .notification-toast-icon {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.notification-toast-error {
+  border-left-color: #dc2626;
+}
+
+.notification-toast-error .notification-toast-icon {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.notification-toast-warning {
+  border-left-color: #d97706;
+}
+
+.notification-toast-warning .notification-toast-icon {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.notification-toast-info {
+  border-left-color: #78716c;
+}
+
+.notification-toast-loading {
+  border-left-color: #d97706;
+}
+
+.notification-toast-loading .notification-toast-icon {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.notification-spinner {
+  animation: notificationSpin 900ms linear infinite;
+}
+
+.confirm-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(28, 25, 23, 0.48);
+  backdrop-filter: blur(4px);
+  animation: confirmBackdropIn 160ms ease-out;
+}
+
+.confirm-dialog {
+  position: relative;
+  width: min(100%, 440px);
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 28px 90px rgba(28, 25, 23, 0.28);
+  text-align: center;
+  animation: confirmDialogIn 180ms ease-out;
+}
+
+.confirm-dialog-icon {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 16px;
+  place-items: center;
+  border-radius: 18px;
+  background: #fff7ed;
+  color: #c26720;
+}
+
+.confirm-dialog-icon svg {
+  width: 26px;
+  height: 26px;
+}
+
+.confirm-dialog-icon.is-danger {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.confirm-dialog-warning .confirm-dialog-icon {
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.confirm-dialog-error .confirm-dialog-icon {
+  background: #fef2f2;
+  color: #dc2626;
+}
+
+.confirm-dialog-success .confirm-dialog-icon {
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.confirm-dialog-info .confirm-dialog-icon {
+  background: #f5f5f4;
+  color: #57534e;
+}
+
+.confirm-dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #a8a29e;
+  cursor: pointer;
+}
+
+.confirm-dialog-close:hover {
+  background: #f5f5f4;
+  color: #44403c;
+}
+
+.confirm-dialog-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+.confirm-dialog h2 {
+  margin: 0;
+  color: #29211b;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.confirm-dialog p {
+  margin: 10px 0 24px;
+  color: #78716c;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.confirm-dialog-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.confirm-dialog-actions button {
+  min-width: 128px;
+  padding: 11px 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.confirm-dialog-actions button:hover {
+  transform: translateY(-1px);
+}
+
+.confirm-dialog-cancel {
+  border-color: #e7e5e4 !important;
+  background: #fff;
+  color: #57534e;
+}
+
+.confirm-dialog-cancel:hover {
+  background: #f5f5f4;
+}
+
+.confirm-dialog-submit {
+  background: #a65319;
+  color: #fff;
+}
+
+.confirm-dialog-submit:hover {
+  background: #874112;
+}
+
+.confirm-dialog-submit.is-danger {
+  background: #dc2626;
+}
+
+.confirm-dialog-submit.is-danger:hover {
+  background: #b91c1c;
+}
+
+.confirm-dialog-submit.is-warning {
+  background: #d97706;
+}
+
+.confirm-dialog-submit.is-warning:hover {
+  background: #b45309;
+}
+
+.confirm-dialog-submit.is-success {
+  background: #15803d;
+}
+
+.confirm-dialog-submit.is-success:hover {
+  background: #166534;
+}
+
+.app-error-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background: var(--color-cream);
+}
+
+.app-error-card {
+  width: min(100%, 440px);
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 20px 60px rgba(41, 33, 27, 0.12);
+  text-align: center;
+}
+
+.app-error-card h1 {
+  margin: 0;
+  color: #29211b;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.app-error-card p {
+  margin: 12px 0 24px;
+  color: #78716c;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.app-error-card button {
+  padding: 11px 20px;
+  border: 0;
+  border-radius: 12px;
+  background: #a65319;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@keyframes confirmBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes confirmDialogIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+button,
+a,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(217, 119, 6, 0.55);
+  outline-offset: 3px;
+}
+
+.hero-shelf {
+  isolation: isolate;
+}
+
+.hero-shelf-glow {
+  z-index: -1;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.28), transparent 60%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.55), rgba(231, 207, 183, 0.3));
+  filter: blur(1px);
+}
+
+.hero-book {
+  width: 180px;
+  height: 258px;
+  transform-origin: center bottom;
+}
+
+.hero-book-1 {
+  z-index: 1;
+  left: 8%;
+  top: 20%;
+  transform: rotate(-13deg);
+}
+
+.hero-book-2 {
+  z-index: 2;
+  top: 28%;
+  left: 34%;
+  transform: translateY(-10px) rotate(2deg);
+}
+
+.hero-book-3 {
+  z-index: 1;
+  right: 7%;
+  top: 19%;
+  transform: rotate(12deg);
+}
+
+.seller-shell {
+  background:
+    radial-gradient(ellipse at 92% 5%, rgba(245, 158, 11, 0.08), transparent 26rem),
+    #f7f6f2;
+}
+
+.seller-sidebar {
+  background: linear-gradient(165deg, #29211b 0%, #171411 100%);
+}
+
+.seller-content {
+  background: transparent;
+}
+
+.seller-mobile-header {
+  background: rgba(255, 255, 255, 0.88);
+  border-bottom: 1px solid rgba(231, 229, 228, 0.8);
+  backdrop-filter: blur(14px);
+}
+
+.seller-welcome {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(251, 191, 36, 0.28), transparent 19rem),
+    linear-gradient(120deg, #211c17, #49321e 64%, #68411f);
+  box-shadow: 0 20px 50px rgba(71, 45, 22, 0.16);
+}
+
+@media (max-width: 640px) {
+  .hero-book-placeholder {
+    display: none;
+  }
+
+  .confirm-dialog {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+
+  .confirm-dialog-actions button {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .notification-toast {
+    width: calc(100vw - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
